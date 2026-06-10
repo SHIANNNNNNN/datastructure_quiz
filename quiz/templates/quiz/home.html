@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>資料結構測驗系統</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .top {
+            background: #6d28d9;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .top h1 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .question-box, .score-card, .wrong-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            margin-bottom: 25px;
+        }
+
+        .question-box {
+            text-align: center;
+        }
+
+        .student-info {
+            text-align: center;
+            color: #6d28d9;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .progress {
+            font-weight: bold;
+            color: #6d28d9;
+            margin-bottom: 15px;
+        }
+
+        .bar {
+            width: 100%;
+            height: 16px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .bar-inner {
+            height: 100%;
+            background: #6d28d9;
+            width: {{ progress_percent|default:0 }}%;
+        }
+
+        .answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .answer {
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .answer input {
+            margin-right: 12px;
+        }
+
+        .a { background: #ef4444; }
+        .b { background: #3b82f6; }
+        .c { background: #f59e0b; }
+        .d { background: #22c55e; }
+
+        .answer:hover {
+            transform: scale(1.03);
+            transition: 0.2s;
+        }
+
+        .btn {
+            background: #6d28d9;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 20px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .score {
+            font-size: 42px;
+            color: #6d28d9;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            background: #6d28d9;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 25px;
+            margin: 10px;
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 18px;
+            margin: 8px;
+            width: 240px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .feature {
+            background: #f3f4f6;
+            border-radius: 15px;
+            padding: 18px;
+            text-align: left;
+        }
+
+        .feature strong {
+            color: #6d28d9;
+            font-size: 18px;
+        }
+
+        .wrong-card {
+            text-align: left;
+        }
+
+        .wrong-card h3 {
+            color: #dc2626;
+        }
+
+        .timer {
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .radio-row {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .radio-row label {
+            margin: 0 15px;
+        }
+	.hero{
+   	    background: linear-gradient(135deg,#6d28d9,#8b5cf6);
+    	    color:white;
+	    padding:40px;
+  	    border-radius:20px;
+  	    text-align:center;
+  	    margin-bottom:25px;
+	}
+
+	.hero h1{
+  	    margin:0;
+  	    font-size:42px;
+	}
+
+	.hero p{
+            font-size:18px;
+            margin-top:10px;
+	}
+
+	.flow{
+  	    display:flex;
+            justify-content:space-around;
+ 	    gap:15px;
+ 	    flex-wrap:wrap;
+  	    margin-top:20px;
+	}
+
+	.step{
+   	    background:#f3f4f6;
+            padding:20px;
+  	    border-radius:15px;
+ 	    min-width:180px;
+ 	    font-weight:bold;
+	    box-shadow:0 3px 10px rgba(0,0,0,.08);
+	}
+
+	.footer-box{
+  	    background:#111827;
+ 	    color:white;
+ 	    border-radius:20px;
+ 	    padding:30px;
+  	    text-align:center;
+ 	    margin-top:30px;
+	}
+
+	.footer-box p{
+  	    margin:8px 0;
+	}
+    </style>
+</head>
+
+<body>
+
+<div class="top">
+    <h1>資料結構測驗系統</h1>
+    <p>第 9 章：不相交集合 Disjoint Set</p>
+</div>
+
+<div class="container">
+<div class="hero">
+
+    <h1>📚 Data Structure Quiz System</h1>
+
+    <p>
+        提供資料結構題庫測驗、排行榜、錯題複習、
+        作答紀錄與後台管理功能
+    </p>
+
+</div>
+    {% if select_mode %}
+
+        <div class="question-box">
+            <h2>📚 系統介紹</h2>
+            <p>
+                本系統以資料結構第 9 章「不相交集合」為主題，
+                提供線上選擇題測驗、即時回饋與學習紀錄功能。
+            </p>
+
+            <p>
+                題庫總數：{{ question_count }} 題　
+                作答紀錄：{{ record_count }} 筆
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature">
+                    <strong>🎲 隨機出題</strong>
+                    <p>每次測驗會隨機抽取題目。</p>
+                </div>
+
+                <div class="feature">
+                    <strong>⏱ 倒數計時</strong>
+                    <p>測驗設有倒數計時功能。</p>
+                </div>
+
+                <div class="feature">
+                    <strong>📖 錯題複習</strong>
+                    <p>交卷後顯示答錯題目與正確答案。</p>
+                </div>
+
+                <div class="feature">
+                    <strong>🏆 排行榜</strong>
+                    <p>依答對題數、難度分數與作答時間排序。</p>
+                </div>
+            </div>
+
+            <hr>
+
+<div class="question-box">
+
+    <h2>📋 測驗流程</h2>
+
+    <div class="flow">
+
+        <div class="step">
+            👤<br>
+            輸入姓名學號
+        </div>
+
+        <div class="step">
+            📝<br>
+            開始測驗
+        </div>
+
+        <div class="step">
+            📊<br>
+            成績分析
+        </div>
+
+        <div class="step">
+            🏆<br>
+            排行榜
+        </div>
+
+    </div>
+
+</div>
+
+<div class="question-box">
+
+    <h2>📈 系統統計</h2>
+
+    <div class="flow">
+
+        <div class="step">
+            題庫數量<br>
+            {{ question_count }} 題
+        </div>
+
+        <div class="step">
+            作答紀錄<br>
+            {{ record_count }} 筆
+        </div>
+
+        <div class="step">
+            排行榜<br>
+            TOP 10
+        </div>
+
+    </div>
+
+</div>
+            <h2>開始測驗</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <input type="text" name="name" placeholder="請輸入姓名" required>
+                <input type="text" name="student_id" placeholder="請輸入學號" required>
+
+                <div class="radio-row">
+                    <label>
+                        <input type="radio" name="quiz_count" value="5" required>
+                        5 題挑戰
+                    </label>
+
+                    <label>
+                        <input type="radio" name="quiz_count" value="10">
+                        10 題挑戰
+                    </label>
+                </div>
+
+                <br>
+
+                <button class="btn" type="submit" name="start_quiz" value="1">
+                    開始測驗
+                </button>
+            </form>
+
+            <hr>
+
+            <a href="/leaderboard/">🏆 查看排行榜</a>
+            <a href="/records/">📋 作答紀錄</a>
+            <a href="/admin/">⚙ 題庫管理</a>
+        </div>
+
+    {% elif exam_mode %}
+
+        <div class="student-info">
+            作答者：{{ name }}　
+            學號：{{ student_id }}　
+            第 {{ number }} 題 / 共 {{ total }} 題
+        </div>
+
+        <div class="timer">
+            剩餘時間：<span id="timer">60</span> 秒
+        </div>
+
+        <div class="bar">
+            <div class="bar-inner"></div>
+        </div>
+
+        <form method="post" id="examForm">
+            {% csrf_token %}
+            <input type="hidden" name="used_time" id="used_time" value="0">
+
+            <div class="question-box">
+                <div class="progress">
+                    第 {{ number }} 題 / 共 {{ total }} 題
+                </div>
+
+                <h2>{{ question.question_text }}</h2>
+
+                <div class="answers">
+                    {% for option in options %}
+                        <label class="answer {% cycle 'a' 'b' 'c' 'd' %}">
+                            <input
+                                type="radio"
+                                name="answer"
+                                value="{{ option.value }}"
+                                required>
+                            {{ option.label }}　{{ option.text }}
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="center">
+                <button class="btn" type="submit" name="submit_answer" value="1">
+                    {% if is_last %}
+                        交卷
+                    {% else %}
+                        下一題
+                    {% endif %}
+                </button>
+            </div>
+        </form>
+
+    {% elif finished %}
+
+        <div class="score-card center">
+            <h2>測驗完成！</h2>
+            <p>姓名：{{ name }}</p>
+            <p>學號：{{ student_id }}</p>
+            <p>總題數：{{ total }}</p>
+	    <p>答對題數：{{ score }}</p>
+	    <p>正確率：{{ percentage }}%</p>
+            <p>難度分數：{{ difficulty_score }}</p>
+            <p>作答秒數：{{ used_time }}</p>
+            <p class="score">{{ score }} / {{ total }}</p>
+            <p>成績已自動儲存至排行榜與作答紀錄。</p>
+
+	    <h2>{{ comment }}</h2>
+
+            <a href="/">重新測驗</a>
+            <a href="/leaderboard/">查看排行榜</a>
+            <a href="/records/">作答紀錄</a>
+            <a href="/admin/">進入後台</a>
+        </div>
+
+        {% if wrong_questions %}
+            <div class="wrong-card">
+                <h2>錯題複習</h2>
+
+                {% for wrong in wrong_questions %}
+                    <hr>
+                    <h3>第 {{ forloop.counter }} 題</h3>
+                    <p><strong>題目：</strong>{{ wrong.question_text }}</p>
+                    <p><strong>你的答案：</strong>{{ wrong.user_answer }}，{{ wrong.user_choice }}</p>
+                    <p><strong>正確答案：</strong>{{ wrong.correct_answer }}，{{ wrong.correct_choice }}</p>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="wrong-card center">
+                <h2>錯題複習</h2>
+                <p>這次沒有錯題，表現很好！</p>
+            </div>
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% if select_mode %}
+
+<div class="footer-box">
+
+    <h2>👨‍💻 製作團隊</h2>
+
+    <p>國立屏東大學 資訊管理學系</p>
+    <p>專題名稱：資料結構測驗系統</p>
+
+    <hr>
+
+    <p>組長：CBF111064陳思諴 </p>
+    <p>組員：CBF112029 劉宸妍</p>
+
+    <p>
+        負責項目：
+        Django後端開發、
+        資料庫設計、
+        排行榜功能、
+        系統整合
+    </p>
+
+    <p>© 2026 Data Structure Quiz System</p>
+
+</div>
+
+{% endif %}
+
+{% if exam_mode %}
+<script>
+    let timeLeft = 60;
+    let totalTime = 60;
+    const timerElement = document.getElementById("timer");
+
+    const countdown = setInterval(function () {
+        timeLeft--;
+        timerElement.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            alert("時間到！系統將自動送出。");
+
+            const firstOption = document.querySelector('input[name="answer"]');
+            const checkedOption = document.querySelector('input[name="answer"]:checked');
+
+            if (firstOption && !checkedOption) {
+                firstOption.checked = true;
+            }
+
+            document.getElementById("used_time").value = totalTime - timeLeft;
+            document.getElementById("examForm").submit();
+        }
+    }, 1000);
+
+    document.getElementById("examForm").addEventListener("submit", function () {
+        document.getElementById("used_time").value = totalTime - timeLeft;
+    });
+</script>
+{% endif %}
+
+</body>
+</html>

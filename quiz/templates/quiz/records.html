@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>作答紀錄</title>
+
+<style>
+body {
+    background: #f3f4f6;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+}
+
+.card {
+    width: 900px;
+    margin: 50px auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+h1 {
+    text-align: center;
+    color: #6d28d9;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #6d28d9;
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+a {
+    display: inline-block;
+    text-decoration: none;
+    background: #6d28d9;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 25px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>📋 作答紀錄</h1>
+
+    <table>
+        <tr>
+            <th>姓名</th>
+            <th>分數</th>
+            <th>總題數</th>
+            <th>作答時間</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.name }}</td>
+            <td>{{ record.score }}</td>
+            <td>{{ record.total }}</td>
+            <td>{{ record.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div style="text-align:center;">
+        <a href="/">返回首頁</a>
+        <a href="/leaderboard/">查看排行榜</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>排行榜</title>
+
+<style>
+body {
+    background:#f3f4f6;
+    font-family:"Microsoft JhengHei", Arial, sans-serif;
+}
+
+.card {
+    width:900px;
+    margin:50px auto;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+h1 {
+    text-align:center;
+    color:#6d28d9;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+th {
+    background:#6d28d9;
+    color:white;
+    padding:15px;
+}
+
+td {
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+a {
+    display:inline-block;
+    text-decoration:none;
+    background:#6d28d9;
+    color:white;
+    padding:13px 28px;
+    border-radius:25px;
+    margin:20px 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🏆 排行榜</h1>
+
+    <table>
+        <tr>
+	    <th>正確率</th>
+            <th>名次</th>
+            <th>姓名</th>
+            <th>學號</th>
+            <th>答對題數</th>
+            <th>總題數</th>
+            <th>難度分數</th>
+            <th>作答秒數</th>
+        </tr>
+
+        {% for record in records %}
+            <tr>
+            <td>
+	    {% if forloop.counter == 1 %}
+	    🥇
+	    {% elif forloop.counter == 2 %}
+	    🥈
+	    {% elif forloop.counter == 3 %}
+	    🥉
+	    {% else %}
+ 	    {{ forloop.counter }}
+	    {% endif %}
+	    </td>
+	    <td>
+	    {% widthratio record.score record.total 100 %}%
+	    </td>
+            <td>{{ record.name }}</td>
+            <td>{{ record.student_id }}</td>
+            <td>{{ record.score }}</td>
+            <td>{{ record.total }}</td>
+            <td>{{ record.difficulty_score }}</td>
+            <td>{{ record.used_time }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div style="text-align:center;">
+        <a href="/">返回首頁</a>
+        <a href="/records/">作答紀錄</a>
+    </div>
+</div>
+
+</body>
+</html>
